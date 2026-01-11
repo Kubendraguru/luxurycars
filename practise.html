@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <title>Luxury Cars</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    /* VIDEO SECTION */
+    .video-section {
+      position: relative;
+      height: 80vh;
+      display: none;
+    }
+
+    .video-section video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .overlay {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      color: #fff;
+      background: rgba(0,0,0,0.6);
+      padding: 20px 40px;
+      border-radius: 12px;
+      text-align: center;
+    }
+
+    .card img {
+      height: 180px;
+      object-fit: cover;
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg bg-body-tertiary shadow sticky-top">
+  <div class="container">
+    <a class="navbar-brand fw-bold">LuxuryCars</a>
+
+    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#nav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="nav">
+      <ul class="navbar-nav me-auto">
+        <li class="nav-item"><a class="nav-link active">Home</a></li>
+        <li class="nav-item"><a class="nav-link">Services</a></li>
+        <li class="nav-item"><a class="nav-link">Contact</a></li>
+      </ul>
+
+      <input class="form-control w-25 me-3" placeholder="Search">
+
+      <button class="btn btn-outline-secondary" id="themeToggle">🌙</button>
+    </div>
+  </div>
+</nav>
+
+<!-- VIDEO DISPLAY AREA -->
+<section class="video-section" id="videoSection">
+  <video id="carVideo" autoplay muted loop></video>
+
+  <div class="overlay">
+    <h1 id="carTitle"></h1>
+    <p id="carTagline"></p>
+  </div>
+</section>
+
+<!-- DESCRIPTION -->
+<div class="container my-4" id="carInfo" style="display:none;">
+  <h3>Description</h3>
+  <p id="carDesc"></p>
+
+  <h5>Importance</h5>
+  <ul id="carPoints"></ul>
+
+  <button class="btn btn-outline-primary" onclick="closeCar()">⬅ Back</button>
+</div>
+
+<!-- CAR CARDS -->
+<div class="container my-5">
+  <h2 class="text-center mb-4">Luxury Cars</h2>
+  <h3 class="text-center-mb-4">Cars
+  </h3>
+
+  <div class="row g-4">
+  
+
+    <!-- CARD TEMPLATE -->
+   
+  <div class="row g-4">
+  <div class="col-md-3">
+    <div class="card h-100">
+      <img src="bmw.jpg" alt="BMW">
+      <div class="card-body text-center">
+        <h5>BMW</h5>
+        <a href="C:\bootstrap5\bmw.mp4" class="btn btn-primary btn-sm">Visit</a>
+        <button class="btn btn-success btn-sm">Buy</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-3">
+    <div class="card h-100">
+      <img src="audi.jpg" alt="Audi">
+      <div class="card-body text-center">
+        <h5>Audi</h5>
+        <a href="audi.html" class="btn btn-primary btn-sm">Visit</a>
+        <button class="btn btn-success btn-sm">Buy</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Repeat for other cars -->
+</div>
+
+
+    <script>
+      document.write(cars.map((car, i) => `
+        <div class="col-md-3">
+          <div class="card h-100">
+            <img src="${car.img}">
+            <div class="card-body text-center">
+              <h5>${car.name}</h5>
+              <button class="btn btn-success btn-sm">Buy</button>
+              <button class="btn btn-primary btn-sm" onclick="showCar(${i})">Visit</button>
+            </div>
+          </div>
+        </div>
+      `).join(""));
+    </script>
+    
+    </script>
+
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+  // DARK MODE
+  const toggle = document.getElementById("themeToggle");
+  const html = document.documentElement;
+
+  toggle.onclick = () => {
+    html.setAttribute("data-bs-theme",
+      html.getAttribute("data-bs-theme") === "dark" ? "light" : "dark");
+  };
+
+  // SHOW CAR DETAILS
+  function showCar(i) {
+    const car = cars[i];
+    document.getElementById("videoSection").style.display = "block";
+    document.getElementById("carInfo").style.display = "block";
+
+    document.getElementById("carVideo").src = car.video;
+    document.getElementById("carTitle").innerText = car.name;
+    document.getElementById("carTagline").innerText = car.tagline;
+    document.getElementById("carDesc").innerText = car.desc;
+
+    const ul = document.getElementById("carPoints");
+    ul.innerHTML = "";
+    car.points.forEach(p => ul.innerHTML += `<li>${p}</li>`);
+
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function closeCar() {
+    document.getElementById("videoSection").style.display = "none";
+    document.getElementById("carInfo").style.display = "none";
+  }
+</script>
+
+</body>
+</html>
